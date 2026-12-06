@@ -1,1 +1,123 @@
-@import "tailwindcss";
+/* Text selection */
+
+::selection {
+  background: #63c7b2;
+  color: #0b0f14;
+}
+
+/* Scrollbars */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #64748b transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #63c7b2;
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline: 2px solid #63c7b2;
+  outline-offset: 4px;
+}
+
+/* Dark map tiles */
+
+.dark-map {
+  background: #0b0f14;
+}
+
+.dark-map .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(90%);
+}
+
+/* Dark map controls */
+
+.dark-map .leaflet-bar {
+  border: 1px solid #263539;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.dark-map .leaflet-bar a {
+  background: #141b22;
+  color: #e8edf2;
+  border-color: #263539;
+}
+
+.dark-map .leaflet-bar a:hover {
+  background: #263539;
+  color: #63c7b2;
+}
+
+.dark-map .leaflet-bar a.leaflet-disabled {
+  color: #64748b;
+  background: #141b22;
+}
+
+/* Dark map attribution */
+
+.dark-map .leaflet-control-attribution {
+  background: rgba(11, 15, 20, 0.85);
+  color: #94a3b8;
+}
+
+.dark-map .leaflet-control-attribution a {
+  color: #63c7b2;
+}
+
+/* Dark map tooltips */
+
+.dark-map .leaflet-tooltip {
+  background: #141b22;
+  color: #e8edf2;
+  border: 1px solid #263539;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.dark-map .leaflet-tooltip-top::before {
+  border-top-color: #263539;
+}
+
+/* Map marker interactions */
+
+.leaflet-interactive {
+  transition: stroke-width 0.2s ease, fill-opacity 0.2s ease;
+}
+
+.leaflet-interactive:hover {
+  stroke-width: 4px;
+  fill-opacity: 1;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
